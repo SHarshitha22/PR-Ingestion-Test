@@ -26,3 +26,11 @@ jobs:
         GITHUB_REPO: ${{ github.repository }}
         PR_NUMBER: ${{ github.event.pull_request.number }}
       run: python app.py
+
+
+    - name: Upload review.db artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: review-db
+        path: review.db
+
