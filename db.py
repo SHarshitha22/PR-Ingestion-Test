@@ -1,10 +1,16 @@
 import sqlite3
 import json
+import os
 
 class Database:
-    def __init__(self, path="review.db"):
-        self.path = path
+    def __init__(self, path=None):
+        if path is None:
+            root = os.path.dirname(os.path.abspath(__file__))
+            self.path = os.path.join(root, "review.db")
+        else:
+            self.path = path
         self._init()
+
 
     def _init(self):
         with sqlite3.connect(self.path) as conn:
